@@ -66,4 +66,7 @@ test('聖誕樹初心流程取代早期版本，保留領獎限制及封印卡�
  for(const outdated of ['穿過9層','薰風村','21,19','Lv119～134','35,000','每隻約8,000','5張待鑑定'])assert(!page.includes(outdated),outdated);
  assert(page.includes('尚無本期確認的頭目總血量'));
  assert(page.includes('先確認每個角色背包有空格，否則領不到寶箱'));
+ assert(page.includes('任務仍繼續，但沒有拿到寶箱'));
+ assert(page.includes('是否能補領尚待確認'));
+ assert(page.includes('不能只看任務對話判斷已領獎'));
 });
