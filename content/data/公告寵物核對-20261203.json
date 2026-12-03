@@ -1,0 +1,51 @@
+{
+  "checkedAt": "2026-12-03",
+  "from": "2026-11-21",
+  "through": "2026-12-03",
+  "articleCount": 5,
+  "petRecords": 6,
+  "added": [
+    "爆爆遊俠",
+    "寶石水晶螃蟹",
+    "白銀鸚鵡"
+  ],
+  "articles": [
+    {
+      "id": "18114",
+      "date": "2026-12-03",
+      "url": "https://cg.originmood.com/NewsContent/zh_TW/mlbb_news_18114.html",
+      "pets": [
+        "爆爆遊俠",
+        "寶石水晶螃蟹",
+        "白銀鸚鵡",
+        "冰雪魔人",
+        "劇毒花妖王",
+        "聖誕北極熊"
+      ]
+    },
+    {
+      "id": "18104",
+      "date": "2026-12-02",
+      "url": "https://cg.originmood.com/NewsContent/zh_TW/mlbb_news_18104.html",
+      "pets": []
+    },
+    {
+      "id": "18094",
+      "date": "2026-12-02",
+      "url": "https://cg.originmood.com/NewsContent/zh_TW/mlbb_news_18094.html",
+      "pets": []
+    },
+    {
+      "id": "18084",
+      "date": "2026-11-21",
+      "url": "https://cg.originmood.com/NewsContent/zh_TW/mlbb_news_18084.html",
+      "pets": []
+    },
+    {
+      "id": "18074",
+      "date": "2026-11-21",
+      "url": "https://cg.originmood.com/NewsContent/zh_TW/mlbb_news_18074.html",
+      "pets": []
+    }
+  ]
+}
