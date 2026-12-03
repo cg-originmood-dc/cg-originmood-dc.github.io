@@ -47,3 +47,22 @@ test('頭飾資料及圖片完整，未公布的等級耐久不推算',()=>{
   }
  }
 });
+
+test('聖誕樹任務已確認開放，保留截止並同步本期流程',()=>{
+ const event=rows('限時活動').find(r=>r.活動==='消失的聖誕樹之謎（上）');
+ assert(event.備註.includes('玩家確認已開放'));
+ assert.equal(event.結束,'2026-12-17 12:00');
+ const page=text('content/pages/任務攻略/限時活動/消失的聖誕樹之謎.md');
+ assert(page.includes('活動已開放'));
+ assert(page.includes('克里夫（41,25）'));
+ assert(event.關聯內容.includes('15層'));
+ assert(event.關聯內容.includes('雷克塔爾鎮醫院'));
+ assert(!/維護另預定|實際入場依開服/.test(page+event.備註));
+});
+
+test('聖誕樹初心流程取代早期版本，保留領獎限制及封印卡不確定性',()=>{
+ const page=text('content/pages/任務攻略/限時活動/消失的聖誕樹之謎.md');
+ for(const value of ['4A 時髦帽子','入場時會收走','42,67','362,491','這段對話不可省略','456,543','15層','勝利後，再','雷克塔爾鎮醫院','12,8','每個角色各領取','無法再進入迷宮','不要丟棄信件','88～90','94～96','103～104','109～111','1,500～2,000','純水水晶','物理職業友善','可收寵郵','特殊系封印卡','掉落對象、數量與機率尚待確認','sites.google.com/view/goodluck2cg/'])assert(page.includes(value),value);
+ for(const outdated of ['穿過9層','薰風村','21,19','Lv119～134','35,000','每隻約8,000','5張待鑑定'])assert(!page.includes(outdated),outdated);
+ assert(page.includes('尚無本期確認的頭目總血量'));
+});
