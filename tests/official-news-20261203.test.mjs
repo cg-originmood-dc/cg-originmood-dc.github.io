@@ -62,11 +62,11 @@ test('聖誕樹任務已確認開放，保留截止並同步本期流程',()=>{
 
 test('聖誕樹初心流程取代早期版本，保留領獎限制及封印卡不確定性',()=>{
  const page=text('content/pages/任務攻略/限時活動/消失的聖誕樹之謎.md');
- for(const value of ['4A 時髦帽子','入場時會收走','42,67','362,491','這段對話不可省略','456,543','15層','勝利後，再','雷克塔爾鎮醫院','12,8','每個角色各領取','無法再進入迷宮','不要丟棄信件','88～90','94～96','103～104','109～111','1,500～2,000','純水水晶','物理職業友善','可收寵郵','特殊系封印卡','掉落對象、數量與機率尚待確認','sites.google.com/view/goodluck2cg/'])assert(page.includes(value),value);
+ for(const value of ['4A 時髦帽子','入場時會收走','42,67','362,491','這段對話不可省略','456,543','15層','勝利後，再','雷克塔爾鎮醫院','12,8','每個角色各領取','無法再進入迷宮','「給巴克亞的信」不會收走，請保留','88～90','94～96','103～104','109～111','1,500～2,000','純水水晶','物理職業友善','可收寵郵','特殊系封印卡','掉落對象、數量與機率尚待確認','sites.google.com/view/goodluck2cg/'])assert(page.includes(value),value);
  for(const outdated of ['穿過9層','薰風村','21,19','Lv119～134','35,000','每隻約8,000','5張待鑑定'])assert(!page.includes(outdated),outdated);
  assert(page.includes('尚無本期確認的頭目總血量'));
  assert(page.includes('先確認每個角色背包有空格，否則領不到寶箱'));
- assert(page.includes('任務仍繼續，但沒有拿到寶箱'));
- assert(page.includes('是否能補領尚待確認'));
- assert(page.includes('不能只看任務對話判斷已領獎'));
+ assert(page.includes('滿包時任務仍會繼續，但領不到寶箱'));
+ assert(!page.includes('是否能補領尚待確認'));
+ assert(!page.includes('對話後請逐一確認'));
 });
