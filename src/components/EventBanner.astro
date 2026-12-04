@@ -9,15 +9,22 @@
  * 關掉的話記在 localStorage，以「期別」為鍵：下一期活動是新的鍵，會重新提醒。
  */
 import { listEvents } from '../lib/events';
+import bannerConfig from '../../content/data/活動橫幅.json';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 // 只送 banner 用得到的欄位，別把整張表塞進每一頁
 const events = listEvents()
   .filter((e) => e.start && e.end)
-  .map((e) => ({
-    n: e.期別, s: e.start, e: e.end, u: e.頁面 ? base + e.頁面 : '',
-    gn: e.攻略名稱, gu: e.攻略頁面 ? base + e.攻略頁面 : '',
-  }));
+  .map((e) => {
+    const index = bannerConfig.優先活動.findIndex((v) => v.活動 === e.活動 && v.期別 === e.期別);
+    const featured = bannerConfig.優先活動[index];
+    return {
+      n: e.期別, t: featured?.標題 || e.期別,
+      p: index < 0 ? 0 : bannerConfig.優先活動.length - index,
+      s: e.start, e: e.end, u: e.頁面 ? base + e.頁面 : '',
+      gn: e.攻略名稱, gu: e.攻略頁面 ? base + e.攻略頁面 : '',
+    };
+  });
 ---
 
 {events.length > 0 && (
@@ -33,19 +40,12 @@ const events = listEvents()
 )}
 
 <script>
-  type Ev = { n: string; s: string; e: string; u: string; gn: string; gu: string };
+  import { selectBannerEvent, type BannerEvent } from '../lib/eventBanner';
 
   document.querySelectorAll<HTMLElement>('[data-event-banner]').forEach((root) => {
-    const events: Ev[] = JSON.parse(root.dataset.events ?? '[]');
+    const events: BannerEvent[] = JSON.parse(root.dataset.events ?? '[]');
     const now = Date.now();
-    // 同時多個活動進行中時，先提醒快結束的那個（比較急）
-    const live = events
-      .filter((v) => {
-        const s = Date.parse(v.s);
-        const e = Date.parse(v.e);
-        return Number.isFinite(s) && Number.isFinite(e) && now >= s && now <= e;
-      })
-      .sort((a, b) => Date.parse(a.e) - Date.parse(b.e))[0];
+    const live = selectBannerEvent(events, now);
     if (!live) return;
 
     const KEY = `event-banner-dismissed:${live.n}`;
@@ -58,7 +58,7 @@ const events = listEvents()
     const nameEl = root.querySelector<HTMLElement>('[data-name]');
     const linkEl = root.querySelector<HTMLAnchorElement>('[data-link]');
     const whenEl = root.querySelector<HTMLElement>('[data-when]');
-    if (nameEl) nameEl.textContent = live.n;
+    if (nameEl) nameEl.textContent = live.t;
     if (linkEl && live.u) linkEl.href = live.u;
     const guideEl = root.querySelector<HTMLAnchorElement>('[data-guide]');
     if (guideEl && live.gn && live.gu) {
