@@ -86,6 +86,29 @@ test('王戰血量保留原始觀測值，攻略只顯示整數約數',()=>{
  assert(!page.includes('尚無本期確認的頭目總血量'));
 });
 
+test('聖誕樹固定地圖完整，接任與領獎座標一致且不畫隨機迷宮路線',()=>{
+ const data=JSON.parse(text('content/data/quest-maps/christmas-tree-upper.json'));
+ const page=text('content/pages/任務攻略/限時活動/消失的聖誕樹之謎.md');
+ assert.deepEqual(data.maps.map(m=>m.id),[30010,30017,30195,30001,43700,43710]);
+ for(const map of data.maps){
+  const url=`/img/maps/${data.assetFolder}/${map.assetName}.webp`;
+  assert(fs.existsSync('public'+url),url);
+  assert(page.includes(`](${url})`),url);
+  const image=fs.readFileSync('public'+url);
+  assert.equal(image.subarray(8,12).toString(),'WEBP');
+ }
+ assert.deepEqual(data.maps.find(m=>m.id===30001).routes,[
+  [[262,408],[362,490]],[[362,490],[456,542]]
+ ]);
+ assert.deepEqual(data.maps.find(m=>m.id===30017).points[1].slice(0,2),[42,67]);
+ assert.deepEqual(data.maps.find(m=>m.id===43710).points[1].slice(0,2),[12,8]);
+ assert(page.includes('從亞諾曼城（135,55）進尤金尼亞堡'));
+ assert(page.includes('堡內（42,67）進光榮大廳'));
+ assert(page.includes('雷克塔爾鎮（77,93）進醫院'));
+ assert(page.includes('15層隨機迷宮，路線每次不同'));
+ assert(fs.existsSync('content/pages/地圖/庫魯克斯島/雷克塔爾鎮.md'));
+});
+
 test('王戰採用玩家補充的超毒、防禦與石化捕捉打法',()=>{
  const page=text('content/pages/任務攻略/限時活動/消失的聖誕樹之謎.md');
  for(const value of ['超強中毒魔法（超毒）','每次毒傷500以上','先清小怪再打王','反擊極高','四連擊（舞）','可用防禦應對，不會崩擊','Lv1聖誕靴精怪','先用石化控制小兵'])assert(page.includes(value),value);
