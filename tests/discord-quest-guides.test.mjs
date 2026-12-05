@@ -77,5 +77,5 @@ test('所有新增攻略嵌入圖片皆存在且為非空檔案，且無斷裂�
       }
     }
   }
-  assert.equal(imageCount, 102);
+  assert.equal(imageCount, 109);
 });
