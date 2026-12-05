@@ -6,7 +6,9 @@ import path from 'node:path';
 const newGuides = [
   'content/pages/任務攻略/主線任務/海底世界系列/黑潮遺跡.md',
   'content/pages/任務攻略/主線任務/海底世界系列/太晶之謎-砂之鎧.md',
-  'content/pages/任務攻略/主線任務/天空之城系列/艾爾瑪城與雷鳴之森.md',
+  'content/pages/任務攻略/主線任務/天空之城系列/艾爾瑪城傳送許可證.md',
+  'content/pages/任務攻略/主線任務/天空之城系列/魔盜團據點.md',
+  'content/pages/任務攻略/主線任務/天空之城系列/雷鳴之森.md',
   'content/pages/任務攻略/主線任務/天空之城系列/墮落的暗靈.md',
   'content/pages/任務攻略/主線任務/混沌雙子系列/應許之地.md',
   'content/pages/職業技能任務/心眼技能任務.md',
@@ -23,7 +25,7 @@ const newGuides = [
   'content/pages/任務攻略/限時活動/卡牌魔法屋.md',
 ];
 
-test('17 篇新增 Discord 攻略存在、具完整 frontmatter 並已註冊於 nav-order.json', () => {
+test('19 篇新增 Discord 攻略存在、具完整 frontmatter 並已註冊於 nav-order.json', () => {
   const navOrder = JSON.parse(fs.readFileSync('content/nav-order.json', 'utf8'));
   const navSet = new Set(navOrder);
 
