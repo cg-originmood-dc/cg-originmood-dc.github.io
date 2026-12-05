@@ -64,7 +64,7 @@ test('聖誕樹初心流程取代早期版本，保留領獎限制及封印卡�
  const page=text('content/pages/任務攻略/限時活動/消失的聖誕樹之謎.md');
  for(const value of ['4A 時髦帽子','入場時會收走','42,67','362,491','這段對話不可省略','456,543','15層','勝利後，再','雷克塔爾鎮醫院','12,8','每個角色各領取','先丟掉「給巴克亞的信」','再從步驟1重新接任務','88～90','94～96','103～104','109～111','1,500～2,000','純水水晶','物理職業友善','可收寵郵','特殊系封印卡','掉落對象、數量與機率尚待確認','sites.google.com/view/goodluck2cg/'])assert(page.includes(value),value);
  for(const outdated of ['穿過9層','薰風村','21,19','Lv119～134','35,000','每隻約8,000','5張待鑑定'])assert(!page.includes(outdated),outdated);
- assert(page.includes('尚無本期確認的頭目總血量'));
+ assert(page.includes('本站12/5實戰觀測的顯示範圍'));
  assert(page.includes('先確認每個角色背包有空格，否則領不到寶箱'));
  assert(page.includes('滿包時任務仍會繼續，但領不到寶箱'));
  assert(!page.includes('是否能補領尚待確認'));
@@ -73,4 +73,22 @@ test('聖誕樹初心流程取代早期版本，保留領獎限制及封印卡�
  assert(!page.includes('無法再進入迷宮'));
  const event=rows('限時活動').find(r=>r.活動==='消失的聖誕樹之謎（上）');
  assert(event.備註.includes('從頭重解才能再進迷宮'));
+});
+
+test('王戰血量保留原始觀測值，攻略只顯示整數約數',()=>{
+ const data=JSON.parse(text('content/data/聖誕樹王戰觀測.json'));
+ const page=text('content/pages/任務攻略/限時活動/消失的聖誕樹之謎.md');
+ assert.deepEqual(data.enemies.map(e=>[e.name,e.level,e.observedMin,e.observedMax]),[
+  ['紅帽哥布林',135,7008,8047],['可疑的商人',140,32050,35862],['赤盔野豬戰士',135,2477,2911]
+ ]);
+ for(const e of data.enemies)assert(page.includes(`| Lv${e.level}${e.name} | ${e.displayRange} |`));
+ assert(page.includes('並非固定血量'));
+ assert(!page.includes('尚無本期確認的頭目總血量'));
+});
+
+test('王戰採用玩家補充的超毒、防禦與石化捕捉打法',()=>{
+ const page=text('content/pages/任務攻略/限時活動/消失的聖誕樹之謎.md');
+ for(const value of ['超強中毒魔法（超毒）','每次毒傷500以上','先清小怪再打王','反擊極高','四連擊（舞）','可用防禦應對，不會崩擊','Lv1聖誕靴精怪','先用石化控制小兵'])assert(page.includes(value),value);
+ assert(!page.includes('捕捉條件仍待確認'));
+ assert(!page.includes('每次毒傷約800～1,000'));
 });

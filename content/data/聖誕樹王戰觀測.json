@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-05",
+  "map": "走私海灣",
+  "source": "battle-telemetry/battle-2026-12-05.jsonl",
+  "metric": "敵方單位 rawHpMax 的當日觀測範圍；非傷害反推的真實血量界限",
+  "display": "攻略使用四捨五入後的整數約數，不宣稱固定血量",
+  "enemies": [
+    {"battle": 1, "name": "紅帽哥布林", "level": 135, "observedMin": 7008, "observedMax": 8047, "displayRange": "約7,000～8,000"},
+    {"battle": 2, "name": "可疑的商人", "level": 140, "observedMin": 32050, "observedMax": 35862, "displayRange": "約32,000～36,000"},
+    {"battle": 2, "name": "赤盔野豬戰士", "level": 135, "observedMin": 2477, "observedMax": 2911, "displayRange": "約2,500～2,900"}
+  ],
+  "additionalEncounter": {"name": "聖誕靴精怪", "level": 1, "note": "第二戰有實際觀測；玩家回報可先石化小兵再捕捉"},
+  "playerReportedTactics": {
+    "date": "2026-12-05",
+    "firstBattle": "建議超強中毒魔法，紅帽哥布林每次毒傷500以上",
+    "secondBattle": "先清小怪再打王；商人反擊極高、會四連擊（舞），可防禦，不會崩擊",
+    "capture": "捕捉Lv1聖誕靴精怪時，用石化控制小兵"
+  }
+}
