@@ -258,7 +258,6 @@ const calcTracks = tracks.map((t) => ({
       <div class="rt__card">
         <h4>其他加分</h4>
         <ul class="rt__kv">
-          <li><span>每日登入獎勵</span><b class="is-plus">+100</b></li>
           <li><span>打死怪（每隻，等級範圍內才有）</span><b class="is-plus">+10</b></li>
         </ul>
       </div>
@@ -520,32 +519,26 @@ const calcTracks = tracks.map((t) => ({
             還差 <b data-calc-remain>2,000</b> 聲望
           </p>
           <p class="rt__calc-daily">每日策略（打滿 1,600 額度）</p>
-          <div class="rt__calc-ways">
-            <div class="rt__calc-way">
-              <span>每日登入獎勵（登出再登入領）</span>
-              <b>+100</b>
-            </div>
-          </div>
-          <p class="rt__calc-pick">剩下 1,500 擇一：</p>
+          <p class="rt__calc-pick">1,600 聲望擇一：</p>
           <div class="rt__calc-ways">
             <div class="rt__calc-way">
               <span>競技場（+70/場）</span>
-              <b>22 場/天</b>
+              <b>23 場/天</b>
             </div>
             <div class="rt__calc-way">
               <span>里洞（平均一場殺 3 隻，+30/場）</span>
-              <b>50 場/天</b>
+              <b>54 場/天</b>
             </div>
           </div>
           <p class="rt__calc-daily">累積六天策略（每 6 天上線清 9,600）</p>
           <div class="rt__calc-ways">
             <div class="rt__calc-way">
-              <span>競技場（已扣當天登入 +100）</span>
-              <b>約 136 場</b>
+              <span>競技場（+70/場）</span>
+              <b>約 138 場</b>
             </div>
             <div class="rt__calc-way">
-              <span>里洞（同上）</span>
-              <b>約 317 場</b>
+              <span>里洞（平均 +30/場）</span>
+              <b>約 320 場</b>
             </div>
           </div>
           <hr />
@@ -553,8 +546,8 @@ const calcTracks = tracks.map((t) => ({
             總共差 <b data-calc-days>2</b> 天
           </p>
           <p class="rt__calc-note">
-            扣掉每天登入的 +100，競技場共 <span data-calc-gira-total>26</span> 場，或里洞共
-            <span data-calc-lidong-total>60</span> 場
+            競技場共 <span data-calc-gira-total>29</span> 場，或里洞共
+            <span data-calc-lidong-total>67</span> 場
           </p>
         </div>
         <div data-calc-done hidden>
@@ -662,12 +655,10 @@ const calcTracks = tracks.map((t) => ({
       done.hidden = remain > 0;
       if (remain > 0) {
         const days = Math.ceil(remain / CAP);
-        // 每天登入 +100 也算在額度內，總場數把它扣掉
-        const byFight = Math.max(0, remain - days * 100);
         root.querySelector('[data-calc-remain]')!.textContent = fmt(remain);
         root.querySelector('[data-calc-days]')!.textContent = String(days);
-        root.querySelector('[data-calc-gira-total]')!.textContent = fmt(Math.ceil(byFight / 70));
-        root.querySelector('[data-calc-lidong-total]')!.textContent = fmt(Math.ceil(byFight / 30));
+        root.querySelector('[data-calc-gira-total]')!.textContent = fmt(Math.ceil(remain / 70));
+        root.querySelector('[data-calc-lidong-total]')!.textContent = fmt(Math.ceil(remain / 30));
       }
     };
 
