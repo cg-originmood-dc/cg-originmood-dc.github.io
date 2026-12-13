@@ -19,6 +19,7 @@ export function getStaticPaths() {
 
 const { name } = Astro.props as { name: string };
 const item = getItem(name);
+const isCraftCategory = item && ['武器', '防具', '料理', '藥水'].includes(item.分類);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const src = (v: string) => (v.startsWith('/') ? base + v : v);
 const img = (item?.image ?? '').trim();
@@ -84,7 +85,7 @@ const acquisition = gathering ? gathering.supplement : item?.入手方式 ?? '';
         }
         {
           item.能力參考?.trim() && (
-            <tr><th scope="row">能力參考</th><td>{item.能力參考}<p class="item-note">{item.能力來源}。6～12 級製作品資料數較少，數值僅供參考。</p></td></tr>
+            <tr><th scope="row">能力參考</th><td>{item.能力參考}<p class="item-note">{item.能力來源}。{isCraftCategory && '6～12 級製作品資料數較少，數值僅供參考。'}</p></td></tr>
           )
         }
         {
@@ -95,7 +96,9 @@ const acquisition = gathering ? gathering.supplement : item?.入手方式 ?? '';
         {
           item.實測案例?.trim() && (
             <tr id="observations"><th scope="row">實測案例</th><td>
-              <p class="item-note">以下為個別成品的觀察數值，可能受寶石、修理等因素影響，不代表製作能力上下限；耐久為觀察當時的數字。</p>
+              <p class="item-note">{isCraftCategory
+                ? '以下為個別成品的觀察數值，可能受寶石、修理等因素影響，不代表製作能力上下限；耐久為觀察當時的數字。'
+                : '以下為單件道具的觀察數值，耐久為觀察當時的數字。'}</p>
               <ol>{item.實測案例.split(LIST_SEP).map(text=><li>{text}</li>)}</ol>
             </td></tr>
           )
