@@ -1,0 +1,115 @@
+{
+  "checkedAt": "2026-12-18",
+  "from": "2026-12-04",
+  "through": "2026-12-18",
+  "articleCount": 3,
+  "petRecords": 15,
+  "added": [
+    "歡樂的聖誕熊",
+    "喜悅的聖誕熊",
+    "平安的聖誕熊",
+    "希望的聖誕熊",
+    "尤瑟",
+    "藍焰石精",
+    "青耳蛋仔",
+    "聖誕鼠大王",
+    "海底判官",
+    "蒼藍牛頭怪",
+    "暴君閻羅"
+  ],
+  "existing": [
+    "冰雪愛絲精靈",
+    "寒晶絲諾精靈",
+    "銀雪聖誕精靈",
+    "極寒雪兒精靈"
+  ],
+  "articles": [
+    {
+      "id": "18164",
+      "date": "2026-12-16",
+      "pets": [
+        "歡樂的聖誕熊",
+        "喜悅的聖誕熊",
+        "平安的聖誕熊",
+        "希望的聖誕熊",
+        "尤瑟",
+        "藍焰石精",
+        "青耳蛋仔",
+        "聖誕鼠大王",
+        "海底判官"
+      ],
+      "url": "https://cg.originmood.com/NewsContent/zh_TW/mlbb_news_18164.html"
+    },
+    {
+      "id": "18154",
+      "date": "2026-12-16",
+      "pets": [],
+      "url": "https://cg.originmood.com/NewsContent/zh_TW/mlbb_news_18154.html"
+    },
+    {
+      "id": "18124",
+      "date": "2026-12-04",
+      "pets": [
+        "蒼藍牛頭怪",
+        "暴君閻羅",
+        "冰雪愛絲精靈",
+        "寒晶絲諾精靈",
+        "銀雪聖誕精靈",
+        "極寒雪兒精靈"
+      ],
+      "url": "https://cg.originmood.com/NewsContent/zh_TW/mlbb_news_18124.html"
+    }
+  ],
+  "notes": [
+    "核對官網news.html，最新兩篇為12/16公告，另補上前次漏收的18124。",
+    "四隻聖誕精靈檔次與既有資料一致，保留原公告日、圖片與任務用途。",
+    "18124官網的蒼藍牛頭怪與暴君閻羅使用同一張GIF，依原始來源收錄，不自行替換外觀。",
+    "聖誕熊獎勵機率未公布；海底判官僅標示訂製寵物，不推測細節。"
+  ],
+  "images": [
+    {
+      "name": "歡樂的聖誕熊",
+      "url": "https://files.originmood.com/pic/7fd53469e896a57ba33b04e23ccfc033/picture/dac70fa3129bca7518fc9382446f3140.png"
+    },
+    {
+      "name": "喜悅的聖誕熊",
+      "url": "https://files.originmood.com/pic/7fd53469e896a57ba33b04e23ccfc033/picture/9fae0b7c75332d7e77f244faadc6853a.png"
+    },
+    {
+      "name": "平安的聖誕熊",
+      "url": "https://files.originmood.com/pic/7fd53469e896a57ba33b04e23ccfc033/picture/a8c8c6c7a4a2ee53065bac482421d3a5.png"
+    },
+    {
+      "name": "希望的聖誕熊",
+      "url": "https://files.originmood.com/pic/7fd53469e896a57ba33b04e23ccfc033/picture/43ed5a3d1e3d27ef617818e4879a11dd.png"
+    },
+    {
+      "name": "尤瑟",
+      "url": "https://files.originmood.com/pic/7fd53469e896a57ba33b04e23ccfc033/picture/b7b34d09bee84a4241639f928df73dae.gif"
+    },
+    {
+      "name": "藍焰石精",
+      "url": "https://files.originmood.com/pic/7fd53469e896a57ba33b04e23ccfc033/picture/ac866df8382d0df2b8b43225b8ba4828.gif"
+    },
+    {
+      "name": "青耳蛋仔",
+      "url": "https://files.originmood.com/pic/7fd53469e896a57ba33b04e23ccfc033/picture/fc022aded831280a8a114fdb2a69569f.gif"
+    },
+    {
+      "name": "聖誕鼠大王",
+      "url": "https://files.originmood.com/pic/7fd53469e896a57ba33b04e23ccfc033/picture/6baf5314bb332976a4c8b78043d90025.gif"
+    },
+    {
+      "name": "海底判官",
+      "url": "https://files.originmood.com/pic/7fd53469e896a57ba33b04e23ccfc033/picture/b17828d7e58b92d2783e36fc4d57e647.gif"
+    },
+    {
+      "name": "蒼藍牛頭怪",
+      "url": "https://files.originmood.com/pic/7fd53469e896a57ba33b04e23ccfc033/picture/c5c204c0ddfa16280729cdb5526fbf23.gif"
+    },
+    {
+      "name": "暴君閻羅",
+      "url": "https://files.originmood.com/pic/7fd53469e896a57ba33b04e23ccfc033/picture/c5c204c0ddfa16280729cdb5526fbf23.gif"
+    }
+  ]
+}
