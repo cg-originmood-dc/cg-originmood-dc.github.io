@@ -1,0 +1,48 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+
+const read = path => fs.readFileSync(path, 'utf8');
+const page = read('content/pages/任務攻略/限時活動/消失的聖誕樹之謎下.md');
+
+test('聖誕樹下篇保留舊站流程、選項分支及迷宮資料', () => {
+  for (const value of ['2026/12/17～2026/12/31', '13,2', '不可省略', '555,396',
+    '選「否」', '選「是」', '伍瑟德的指環', '馬基夫的路線圖', '冰域雪珠',
+    '| 1F | 97～101 |', '| 5F | 108～111 |', '共10層', 'Lv120', '最多5隻',
+    '純水水晶', '耐久50', '耗魔減少30%', '46,49', '隨機一隻聖誕熊',
+    'sites.google.com/view/goodluck2cg/']) assert(page.includes(value), value);
+});
+
+test('選否交信換飾品，選是不交信進密道練功', () => {
+  assert(page.includes('選「否」：** 交出「給巴克亞的信」，換取一件減耗飾品'));
+  assert(page.includes('選「是」：** 不交信，進入戰鬥，獲勝後進盜賊團密道練功'));
+});
+
+test('練功一人持信帶全隊，豬人諸刃搭配騎士之譽', () => {
+  assert(page.includes('練功入場只需隊內一人持有「給巴克亞的信」，即可帶全隊進入'));
+  assert(page.includes('赤盔野豬戰士（豬人）只會諸刃'));
+  assert(page.includes('騎士之譽**可低傷練功'));
+});
+
+test('密道出口先打伍瑟德，選否領鈴鐺中斷，五種鈴鐺換隨機聖誕熊', () => {
+  for (const value of ['（86,46）** 進入鎮長的家', '月待花附近', '可疑的人（63,11）',
+    '擊敗伍瑟德後再對話', '選「否」：** 換取被祝福的聖誕鈴鐺',
+    '任務在此中斷', '選「是」：** 繼續後續任務', '五種被祝福的聖誕鈴鐺',
+    '亞諾曼城冒險者旅館', '隨機一隻聖誕熊', '目前建議打到這裡選「否」']) {
+    assert(page.includes(value), value);
+  }
+  assert(!page.includes('湊齊5種飾品'));
+});
+
+test('寵物捷徑保留任務道具限制，上下篇互連並提醒保留信件', () => {
+  for (const value of ['尤瑟', '523,850', '聖誕鼠大王', '寵物捷徑僅供通行',
+    '沒有後續任務所需道具', '](/任務攻略/限時活動/消失的聖誕樹之謎/)']) {
+    assert(page.includes(value), value);
+  }
+  const upper = read('content/pages/任務攻略/限時活動/消失的聖誕樹之謎.md');
+  assert(upper.includes('](/任務攻略/限時活動/消失的聖誕樹之謎下/)'));
+  assert(upper.includes('請保留「給巴克亞的信」'));
+  assert(upper.includes('丟信步驟僅適用於重刷上篇'));
+  const nav = JSON.parse(read('content/nav-order.json'));
+  assert.equal(nav.indexOf('消失的聖誕樹之謎（下）'), nav.indexOf('消失的聖誕樹之謎（上）') + 1);
+});
