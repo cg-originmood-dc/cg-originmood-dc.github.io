@@ -33,21 +33,30 @@ test('第5層出口為小地圖看不到的傳送石', () => {
   assert(!page.includes('樓梯在地圖上可辨認'));
 });
 
-test('伍瑟德戰後對話選否領鈴鐺或選是交信換指環，五種鈴鐺換隨機聖誕熊', () => {
+test('伍瑟德戰後對話選否領飾品或選是交信換指環，五種飾品換隨機聖誕熊', () => {
   for (const value of ['（86,46）** 進入鎮長的家', '月待花附近', '可疑的人（63,11）',
-    '擊敗伍瑟德後再對話', '選「否」：** 換取被祝福的聖誕鈴鐺',
-    '任務在此中斷', '五種被祝福的聖誕鈴鐺',
+    '擊敗伍瑟德後再對話', '選「否」：** 交出「給巴克亞的信」，換取五種聖誕飾品中的一件',
+    '任務在此中斷', '湊齊**五種聖誕飾品**',
     '亞諾曼城冒險者旅館', '隨機一隻聖誕熊', '要練功選「是」；要解任務領獎選「否」']) {
     assert(page.includes(value), value);
   }
-  assert(!page.includes('湊齊5種飾品'));
+  assert(!page.includes('五種被祝福的聖誕鈴鐺'));
   const wuther = page.split('## 3.')[1].split('## 4.')[0];
-  assert(wuther.includes('選「否」：** 換取被祝福的聖誕鈴鐺'));
+  assert(wuther.includes('選「否」：** 交出「給巴克亞的信」，換取五種聖誕飾品中的一件'));
+  assert(wuther.includes('要兌換的角色必須自己持有信件，沒有信就換不到物品'));
   assert(wuther.includes('選「是」：** 交出「給巴克亞的信」，取得**伍瑟德的指環**並被傳送出去'));
   const lizard = page.split('## 4.')[1].split('## 5.')[0];
-  assert(lizard.includes('與**蜥蜴武士**交談進入戰鬥'));
+  assert(lizard.includes('米諾基亞村東門外'));
+  assert(lizard.includes('蜥蜴武士（523,850）** 交談進入戰鬥'));
   assert(!lizard.includes('選「否」'));
   assert(!lizard.includes('鈴鐺'));
+});
+
+test('聖誕飾品列出對應技能減耗30%與耐久50', () => {
+  for (const [item, skill] of [['聖誕帽','精神衝擊波'],['拐杖糖','因果報應'],['鈴鐺','超強補血魔法'],['鹿角','裂空斬'],['紅襪','亂射']]) {
+    assert(page.includes(`| ${item} | ${skill}耗魔減少30% | 50 |`));
+  }
+  assert(page.includes('被祝福的聖誕鈴鐺：超強補血魔法耗魔減少30%，耐久50'));
 });
 
 test('寵物捷徑保留任務道具限制，上下篇互連並提醒保留信件', () => {
