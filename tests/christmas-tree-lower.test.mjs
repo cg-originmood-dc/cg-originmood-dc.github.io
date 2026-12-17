@@ -9,13 +9,17 @@ test('聖誕樹下篇保留舊站流程、選項分支及迷宮資料', () => {
   for (const value of ['2026/12/17～2026/12/31', '13,2', '不可省略', '555,396',
     '選「否」', '選「是」', '伍瑟德的指環', '馬基夫的路線圖', '冰域雪珠',
     '| 1F | 97～101 |', '| 5F | 108～111 |', '共10層', 'Lv120', '最多5隻',
-    '純水水晶', '耐久50', '耗魔減少30%', '46,49', '隨機一隻聖誕熊',
+    '純水水晶', '46,49', '隨機一隻聖誕熊',
     'sites.google.com/view/goodluck2cg/']) assert(page.includes(value), value);
 });
 
-test('選否交信換飾品，選是不交信進密道練功', () => {
-  assert(page.includes('選「否」：** 交出「給巴克亞的信」，換取一件減耗飾品'));
-  assert(page.includes('選「是」：** 不交信，進入戰鬥，獲勝後進盜賊團密道練功'));
+test('入口直接戰鬥後進密道，沒有是否選項或飾品兌換', () => {
+  const entrance = page.split('## 2.')[1].split('## 3.')[0];
+  assert(entrance.includes('對話直接進入戰鬥，獲勝後傳送到**盜賊團密道入口**'));
+  assert(!entrance.includes('選「是」'));
+  assert(!entrance.includes('選「否」'));
+  assert(!page.includes('入口減耗飾品'));
+  assert(!page.includes('在步驟2選「否」'));
 });
 
 test('練功一人持信帶全隊，豬人諸刃搭配騎士之譽', () => {
