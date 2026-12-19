@@ -5,6 +5,11 @@ import fs from 'node:fs';
 const read = path => fs.readFileSync(path, 'utf8');
 const page = read('content/pages/任務攻略/限時活動/消失的聖誕樹之謎下.md');
 
+test('5層迷宮後的頂樓無法寵郵', () => {
+  const section=page.split('## 3.')[1].split('## 4.')[0];
+  assert(section.includes('通過5層迷宮後的頂樓（盜賊團密道出口）無法寵郵'));
+});
+
 test('先醫院巴克亞再哨兵，入場失敗檢查信件及兩段對話', () => {
   const start=page.split('## 1.')[1].split('## 2.')[0];
   assert(start.includes('找哨兵前，別忘了先完成上篇的醫院對話'));
