@@ -6,6 +6,84 @@ import { parse } from 'csv-parse/sync';
 const data = JSON.parse(fs.readFileSync('content/data/表格已驗證數值.json', 'utf8'));
 const rows = parse(fs.readFileSync('content/data/醫師裝備上限.csv', 'utf8'), { bom: true, columns: true });
 
+test('資深帽子師傅職業上限帽子為 8，不誤採角色限制 3；其餘十五類為 3', () => {
+  const hatmaker = parse(fs.readFileSync('content/data/帽子師傅裝備上限.csv', 'utf8'), { bom: true, columns: true });
+  const entries = data.帽子師傅裝備上限;
+  assert.equal(entries.length, 16);
+  assert.deepEqual(entries.map(entry => entry.rowValue).sort(), hatmaker.map(row => row.裝備).sort());
+  for (const entry of entries) {
+    const expected = entry.rowValue === '帽子' ? '8' : '3';
+    assert.deepEqual(entry.values, { 王宮: expected });
+    assert.equal(hatmaker.find(row => row.裝備 === entry.rowValue).王宮, expected);
+  }
+  const evidence = JSON.parse(fs.readFileSync('content/data/表格欄位佐證.json', 'utf8')).帽子師傅裝備上限;
+  assert.deepEqual(Object.keys(evidence), ['王宮']);
+  assert(evidence.王宮.description.includes('下半部'));
+  assert(fs.existsSync('public' + evidence.王宮.image));
+});
+
+test('大師弓箭手十六類裝備與截圖一致，保留原有備註圖', () => {
+  const archer = parse(fs.readFileSync('content/data/弓箭手裝備上限.csv', 'utf8'), { bom: true, columns: true });
+  const entries = data.弓箭手裝備上限;
+  assert.equal(entries.length, 16);
+  assert.deepEqual(entries.map(entry => entry.rowValue).sort(), archer.map(row => row.裝備).sort());
+  for (const entry of entries) {
+    const expected = ['弓箭', '帽子', '衣服', '鞋子'].includes(entry.rowValue) ? '12' : ['小刀', '投具'].includes(entry.rowValue) ? '7' : ['法杖', '長袍'].includes(entry.rowValue) ? '-' : '4';
+    assert.deepEqual(entry.values, { 大師: expected });
+    const row = archer.find(row => row.裝備 === entry.rowValue);
+    assert.equal(row.大師, expected);
+    assert(row.師範備註圖);
+    assert(row.S階備註圖);
+  }
+  const evidence = JSON.parse(fs.readFileSync('content/data/表格欄位佐證.json', 'utf8')).弓箭手裝備上限;
+  assert.deepEqual(Object.keys(evidence), ['大師']);
+  assert(fs.existsSync('public' + evidence.大師.image));
+});
+
+test('王宮忍者小刀投具為 8，其他五種武器為 6，法杖及防具不可裝備', () => {
+  const ninja = parse(fs.readFileSync('content/data/忍者裝備上限.csv', 'utf8'), { bom: true, columns: true });
+  const entries = data.忍者裝備上限;
+  assert.equal(entries.length, 16);
+  assert.deepEqual(entries.map(entry => entry.rowValue).sort(), ninja.map(row => row.裝備).sort());
+  for (const entry of entries) {
+    const expected = ['小刀', '投具'].includes(entry.rowValue) ? '8' : ['長劍', '手斧', '槍矛', '弓箭', '太刀'].includes(entry.rowValue) ? '6' : '-';
+    assert.deepEqual(entry.values, { 王宮: expected });
+    assert.equal(ninja.find(row => row.裝備 === entry.rowValue).王宮, expected);
+  }
+  const evidence = JSON.parse(fs.readFileSync('content/data/表格欄位佐證.json', 'utf8')).忍者裝備上限;
+  assert.deepEqual(Object.keys(evidence), ['王宮']);
+  assert(evidence.王宮.description.includes('下半部'));
+  assert(fs.existsSync('public' + evidence.王宮.image));
+});
+
+test('御用樵夫全部十六類裝備上限為 4，僅師範欄驗證且附圖存在', () => {
+  const lumberjack = parse(fs.readFileSync('content/data/樵夫裝備上限.csv', 'utf8'), { bom: true, columns: true });
+  const entries = data.樵夫裝備上限;
+  assert.equal(entries.length, 16);
+  assert.deepEqual(entries.map(entry => entry.rowValue).sort(), lumberjack.map(row => row.裝備).sort());
+  for (const entry of entries) {
+    assert.deepEqual(entry.values, { 師範: '4' });
+    assert.equal(lumberjack.find(row => row.裝備 === entry.rowValue).師範, '4');
+  }
+  const evidence = JSON.parse(fs.readFileSync('content/data/表格欄位佐證.json', 'utf8')).樵夫裝備上限;
+  assert.deepEqual(Object.keys(evidence), ['師範']);
+  assert(fs.existsSync('public' + evidence.師範.image));
+});
+
+test('大師礦工全部十六類裝備上限為 7，僅大師欄驗證且附圖存在', () => {
+  const miner = parse(fs.readFileSync('content/data/礦工裝備上限.csv', 'utf8'), { bom: true, columns: true });
+  const entries = data.礦工裝備上限;
+  assert.equal(entries.length, 16);
+  assert.deepEqual(entries.map(entry => entry.rowValue).sort(), miner.map(row => row.裝備).sort());
+  for (const entry of entries) {
+    assert.deepEqual(entry.values, { 大師: '7' });
+    assert.equal(miner.find(row => row.裝備 === entry.rowValue).大師, '7');
+  }
+  const evidence = JSON.parse(fs.readFileSync('content/data/表格欄位佐證.json', 'utf8')).礦工裝備上限;
+  assert.deepEqual(Object.keys(evidence), ['大師']);
+  assert(fs.existsSync('public' + evidence.大師.image));
+});
+
 test('御用鑑定師師範階太刀為 4，其餘十五類為 3，附圖存在', () => {
   const appraiser = parse(fs.readFileSync('content/data/鑑定師裝備上限.csv', 'utf8'), { bom: true, columns: true });
   const entries = data.鑑定師裝備上限;
@@ -76,6 +154,9 @@ test('醫生見習、師範、大師與三張截圖一致，其他兩階只驗�
 });
 
 test('士兵 S 階截圖：法杖、長袍不可裝備，其餘十四類皆為 10', () => {
+  const evidence = JSON.parse(fs.readFileSync('content/data/表格欄位佐證.json', 'utf8')).士兵裝備上限;
+  assert.deepEqual(Object.keys(evidence), ['大師']);
+  assert(fs.existsSync('public' + evidence.大師.image));
   const soldier = parse(fs.readFileSync('content/data/士兵裝備上限.csv', 'utf8'), { bom: true, columns: true });
   const entries = data.士兵裝備上限;
   assert.equal(entries.length, 16);
