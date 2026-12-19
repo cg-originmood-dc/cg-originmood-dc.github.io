@@ -47,13 +47,26 @@ test('王宮忍者小刀投具為 8，其他五種武器為 6，法杖及防具�
   assert.deepEqual(entries.map(entry => entry.rowValue).sort(), ninja.map(row => row.裝備).sort());
   for (const entry of entries) {
     const expected = ['小刀', '投具'].includes(entry.rowValue) ? '8' : ['長劍', '手斧', '槍矛', '弓箭', '太刀'].includes(entry.rowValue) ? '6' : '-';
-    assert.deepEqual(entry.values, { 王宮: expected });
+    assert.equal(entry.values.王宮, expected);
     assert.equal(ninja.find(row => row.裝備 === entry.rowValue).王宮, expected);
   }
   const evidence = JSON.parse(fs.readFileSync('content/data/表格欄位佐證.json', 'utf8')).忍者裝備上限;
-  assert.deepEqual(Object.keys(evidence), ['王宮']);
+  assert.deepEqual(Object.keys(evidence).sort(), ['大師', '王宮'].sort());
   assert(evidence.王宮.description.includes('下半部'));
   assert(fs.existsSync('public' + evidence.王宮.image));
+});
+
+test('大師忍者太刀修正為 10，六種武器為 12，法杖及防具不可裝備', () => {
+  const ninja = parse(fs.readFileSync('content/data/忍者裝備上限.csv', 'utf8'), { bom: true, columns: true });
+  for (const entry of data.忍者裝備上限) {
+    const expected = entry.rowValue === '太刀' ? '10' : ['長劍', '手斧', '槍矛', '弓箭', '小刀', '投具'].includes(entry.rowValue) ? '12' : '-';
+    assert.deepEqual(Object.keys(entry.values), ['王宮', '大師']);
+    assert.equal(entry.values.大師, expected);
+    assert.equal(ninja.find(row => row.裝備 === entry.rowValue).大師, expected);
+  }
+  const evidence = JSON.parse(fs.readFileSync('content/data/表格欄位佐證.json', 'utf8')).忍者裝備上限.大師;
+  assert(evidence.description.includes('太刀 10'));
+  assert(fs.existsSync('public' + evidence.image));
 });
 
 test('御用樵夫全部十六類裝備上限為 4，僅師範欄驗證且附圖存在', () => {
