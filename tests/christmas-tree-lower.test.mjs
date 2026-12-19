@@ -5,6 +5,32 @@ import fs from 'node:fs';
 const read = path => fs.readFileSync(path, 'utf8');
 const page = read('content/pages/任務攻略/限時活動/消失的聖誕樹之謎下.md');
 
+test('先醫院巴克亞再哨兵，入場失敗檢查信件及兩段對話', () => {
+  const start=page.split('## 1.')[1].split('## 2.')[0];
+  assert(start.includes('找哨兵前，別忘了先完成上篇的醫院對話'));
+  assert(start.includes('醫院（77,93）找巴克亞（12,8）'));
+  assert(start.indexOf('找巴克亞（12,8）')<start.indexOf('哨兵（13,2）'));
+  assert(start.includes('#領獎雷克塔爾鎮--醫院--巴克亞'));
+  assert(page.includes('「這不是你該來的地方」'));
+  assert(page.includes('是否帶著信'));
+  assert(page.includes('醫院的巴克亞、鎮長家的哨兵'));
+});
+
+test('下篇四張固定地圖存在並連結原圖，座標與流程一致', () => {
+  const config=JSON.parse(read('content/data/quest-maps/christmas-tree-lower.json'));
+  assert.deepEqual(config.maps.map(m=>m.id),[43700,43710,33000,43000]);
+  for(const m of config.maps){
+    const url='/img/maps/消失的聖誕樹之謎下/'+m.assetName+'.webp';
+    assert(fs.existsSync('public'+url));
+    assert.equal(page.split(']('+url+')').length-1,2);
+  }
+  assert.deepEqual(config.maps[0].routes,[[[77,93],[86,46]]]);
+  assert.deepEqual(config.maps[1].points[1].slice(0,2),[12,8]);
+  assert.deepEqual(config.maps[2].points[1].slice(0,2),[555,396]);
+  assert.deepEqual(config.maps[3].points[1].slice(0,2),[523,850]);
+  for(const url of ['/地圖/庫魯克斯島/雷克塔爾鎮/','/地圖/米內葛爾島/坎那貝拉村/','/地圖/庫魯克斯島/米諾基亞村/'])assert(page.includes(url));
+});
+
 test('聖誕樹下篇保留舊站流程、選項分支及迷宮資料', () => {
   for (const value of ['2026/12/17～2026/12/31', '13,2', '不可省略', '555,396',
     '選「否」', '選「是」', '伍瑟德的指環', '馬基夫的路線圖', '冰域雪珠',
