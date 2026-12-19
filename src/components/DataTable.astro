@@ -6,6 +6,7 @@ import { hasPet } from '../lib/pets';
 import { getItem } from '../lib/items';
 import itemTips from '../../content/data/道具提示.json';
 import verifiedCellData from '../../content/data/表格已驗證數值.json';
+import columnEvidenceData from '../../content/data/表格欄位佐證.json';
 import GatheringRecipeFilter from './GatheringRecipeFilter.astro';
 import { findGatheringRecipe, recipeGatheringHref } from '../lib/recipeGathering';
 
@@ -61,6 +62,8 @@ const {
   showImages = true,
 } = Astro.props as Props;
 const dataset = given ?? (name ? loadDataset(name) : null);
+const columnEvidence: Record<string, Record<string, { image: string; description: string }>> = columnEvidenceData;
+const headerEvidence = dataset ? columnEvidence[dataset.name] ?? {} : {};
 // 保留確認時的數值；後續數值改動後，不沿用舊的驗證標示。
 const verification: Record<string, { rowColumn: string; rowValue: string; values: Record<string, string> }[]> = verifiedCellData;
 const verifiedRows = dataset ? verification[dataset.name] ?? [] : [];
@@ -204,7 +207,7 @@ const matLevels = (materials: string): MatGroup[] => {
                       : undefined
                   }
                 >
-                  {c}
+                  {headerEvidence[c] ? <a href={src(headerEvidence[c].image)} target="_blank" rel="noopener noreferrer" title={headerEvidence[c].description} aria-label={`${c}：查看裝備上限佐證截圖（另開視窗）`}>{c}</a> : c}
                 </th>
               ))}
               {!imageFirst && visibleImageColumns.map((c) => <th scope="col" class="col-img">{imgLabel(c)}</th>)}
@@ -619,8 +622,12 @@ const matLevels = (materials: string): MatGroup[] => {
         th.setAttribute('aria-sort', asc ? 'ascending' : 'descending');
         restripe();
       };
-      th.addEventListener('click', sort);
+      th.addEventListener('click', (e) => {
+        if ((e.target as Element).closest('a')) return;
+        sort();
+      });
       th.addEventListener('keydown', (e) => {
+        if ((e.target as Element).closest('a')) return;
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
           sort();
