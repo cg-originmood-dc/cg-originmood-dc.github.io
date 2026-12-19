@@ -36,12 +36,23 @@ test('下篇四張固定地圖存在並連結原圖，座標與流程一致', ()
   for(const url of ['/地圖/庫魯克斯島/雷克塔爾鎮/','/地圖/米內葛爾島/坎那貝拉村/','/地圖/庫魯克斯島/米諾基亞村/'])assert(page.includes(url));
 });
 
-test('聖誕樹下篇保留舊站流程、選項分支及迷宮資料', () => {
+test('聖誕樹下篇保留流程、選項分支及修正後的迷宮資料', () => {
   for (const value of ['2026/12/17～2026/12/31', '13,2', '不可省略', '555,396',
     '選「否」', '選「是」', '伍瑟德的指環', '馬基夫的路線圖', '冰域雪珠',
-    '| 1F | 97～101 |', '| 5F | 108～111 |', '共10層', 'Lv120', '最多5隻',
+    '| 1F | 97～101 |', '| 5F | 108～111 |', '共9層', 'Lv112～114', '最多4隻',
     '純水水晶', '46,49', '隨機一隻聖誕熊',
     'sites.google.com/view/goodluck2cg/']) assert(page.includes(value), value);
+});
+
+test('蜥蜴武士固定五隻 Lv120 與九層迷宮一般遭遇分開記錄', () => {
+  const boss = page.split('## 4.')[1].split('## 5.')[0];
+  const maze = page.split('## 5.')[1].split('## 攜帶寵物')[0];
+  assert(boss.includes('蜥蜴武士王戰固定5隻敵人，皆為Lv120'));
+  assert(maze.includes('通過9層迷宮'));
+  assert(maze.includes('峽谷小路共9層，怪物Lv112～114，每場最多4隻'));
+  assert(!maze.includes('Lv120'));
+  assert(!maze.includes('10層'));
+  assert(!maze.includes('5隻'));
 });
 
 test('入口直接戰鬥後進密道，沒有是否選項或飾品兌換', () => {
