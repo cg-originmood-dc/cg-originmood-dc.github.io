@@ -5,6 +5,7 @@ import { renderCell } from '../lib/richtext';
 import { hasPet } from '../lib/pets';
 import { getItem } from '../lib/items';
 import itemTips from '../../content/data/道具提示.json';
+import verifiedCellData from '../../content/data/表格已驗證數值.json';
 import GatheringRecipeFilter from './GatheringRecipeFilter.astro';
 import { findGatheringRecipe, recipeGatheringHref } from '../lib/recipeGathering';
 
@@ -60,6 +61,13 @@ const {
   showImages = true,
 } = Astro.props as Props;
 const dataset = given ?? (name ? loadDataset(name) : null);
+// 保留確認時的數值；後續數值改動後，不沿用舊的驗證標示。
+const verification: Record<string, { rowColumn: string; rowValue: string; values: Record<string, string> }[]> = verifiedCellData;
+const verifiedRows = dataset ? verification[dataset.name] ?? [] : [];
+const isVerified = (row: Record<string, string>, column: string) => verifiedRows.some(
+  entry => row[entry.rowColumn] === entry.rowValue && entry.values[column] !== undefined && entry.values[column] === row[column],
+);
+const hasVerifiedCells = dataset?.rows.some(row => dataset.columns.some(column => isVerified(row, column)));
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const src = (v: string) => (v.startsWith('/') ? base + v : v);
 // 「欄名＋佐證／說明」為同格附註；舊版販店價保留在資料檔，不再顯示。
@@ -173,6 +181,7 @@ const matLevels = (materials: string): MatGroup[] => {
         )}
         <output class="dataset__count" aria-live="polite">{dataset.rows.length} 筆</output>
       </figcaption>
+      {hasVerifiedCells && <p class="dataset__verification-legend"><span aria-hidden="true"></span>淺綠底：已驗證</p>}
 
       <div class="dataset__scroll">
         <table>
@@ -332,6 +341,7 @@ const matLevels = (materials: string): MatGroup[] => {
                     const isMaterial = c === '材料' || c === matCol;
                     const parts = !items && (isMaterial ? MATERIAL_LIST : QUANTITY_LIST).test(value) ? value.split('、') : null;
                     const classes = [
+                      isVerified(row, c) ? 'is-verified' : '',
                       locationCols.includes(c) ? 'col-location' : '',
                       dataset.wrapColumns.includes(c) ? 'is-wrap' : '',
                       c === dataset.noteColumn ? 'is-note' : '',
@@ -364,7 +374,7 @@ const matLevels = (materials: string): MatGroup[] => {
                         })}
                       </td>
                     ) : (
-                      <td class={classes || undefined}>{value}</td>
+                      <td class={classes || undefined} title={isVerified(row, c) ? '已驗證' : undefined}>{value}</td>
                     );
                   })}
                   {!imageFirst && imgCells}

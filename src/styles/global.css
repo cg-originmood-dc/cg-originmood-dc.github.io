@@ -812,6 +812,25 @@ main {
   background: #f7f7f7;
 }
 
+.dataset tbody td.is-verified,
+.dataset tbody tr:hover td.is-verified {
+  background: #dcf3df;
+  color: #183c23;
+}
+.dataset__verification-legend {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  margin: 0.4rem 0;
+}
+.dataset__verification-legend > span {
+  width: 1rem;
+  height: 1rem;
+  background: #dcf3df;
+  border: 1px solid #88b991;
+}
+
 /* 外部工具按鈕欄（見 datasets.ts 的 ACTIONS） */
 .dataset .col-act {
   width: 4.5rem;
