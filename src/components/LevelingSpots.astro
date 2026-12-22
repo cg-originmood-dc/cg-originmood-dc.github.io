@@ -213,12 +213,13 @@ const expSpotList = spots
 <div class="lv" data-lv-root>
   <!-- 第一塊：推薦路線 -->
   <div class="lv__routes" role="group" aria-label="選擇推薦路線">
-    <button type="button" class="lv__route is-active" data-route="">全部路線</button>
+    <button type="button" class="lv__route is-active" data-route="" aria-pressed="true">全部路線</button>
     {routes.map((r) => (
       <button
         type="button"
         class:list={['lv__route', { 'is-empty': r.empty }]}
         data-route={r.name}
+        aria-pressed="false"
         title={r.note || undefined}
       >
         {r.name}
@@ -235,16 +236,16 @@ const expSpotList = spots
 
   {/* 分區按鈕會依上面選的路線收起沒東西的區 */}
   <div class="lv__zones" role="group" aria-label="依分區篩選">
-    <button type="button" class="lv__zone is-active" data-zone="">全部</button>
+    <button type="button" class="lv__zone is-active" data-zone="" aria-pressed="true">全部</button>
     {zones.map((z) => (
-      <button type="button" class="lv__zone" data-zone={z.name} style={`--zone-deep:${z.deep}`}>
+      <button type="button" class="lv__zone" data-zone={z.name} aria-pressed="false" style={`--zone-deep:${z.deep}`}>
         {z.name}
         <small>{z.range}</small>
       </button>
     ))}
   </div>
 
-  <p class="lv__count" data-lv-count>{spots.length} 處</p>
+  <p class="lv__count" data-lv-count aria-live="polite">{spots.length} 處</p>
 
   {/* 篩到沒東西時要說明原因，不然畫面整片空白會被當成壞掉 */}
   <p class="lv__none" data-lv-none hidden></p>
@@ -449,6 +450,8 @@ const expSpotList = spots
       }
 
       if (count) count.textContent = shown === total ? `${total} 處` : `${shown} / ${total} 處`;
+      for (const b of routeBtns) b.setAttribute('aria-pressed', String(b.dataset.route === route));
+      for (const b of zoneBtns) b.setAttribute('aria-pressed', String(b.dataset.zone === zone));
 
       if (none) {
         none.hidden = shown > 0;
@@ -593,6 +596,9 @@ const expSpotList = spots
 <style>
   .lv {
     margin: 1rem 0 2rem;
+    container: leveling / inline-size;
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
 
   /*
@@ -612,6 +618,8 @@ const expSpotList = spots
   }
 
   .lv__route {
+    min-height: 44px;
+    max-width: 100%;
     display: inline-flex;
     align-items: baseline;
     gap: 0.4rem;
@@ -658,6 +666,8 @@ const expSpotList = spots
   }
 
   .lv__zone {
+    min-height: 44px;
+    max-width: 100%;
     display: inline-flex;
     align-items: baseline;
     gap: 0.3rem;
@@ -733,6 +743,18 @@ const expSpotList = spots
     padding: 0.9rem;
   }
 
+  .lv__row > *,
+  .lv__note > span,
+  .lv__side {
+    min-width: 0;
+  }
+
+  .lv__route:focus-visible,
+  .lv__zone:focus-visible {
+    outline: 3px solid #1565c0;
+    outline-offset: 3px;
+  }
+
   .lv__extra {
     display: flex;
     flex-direction: column;
@@ -777,7 +799,8 @@ const expSpotList = spots
     background: #fdeaea;
     color: #a52222;
     font-size: 0.78rem;
-    white-space: nowrap;
+    display: inline-block;
+    max-width: 100%;
   }
 
   .lv__place {
@@ -840,7 +863,7 @@ const expSpotList = spots
     border: 1px solid #d7d7d7;
     border-radius: 5px;
     background: #fff;
-    white-space: nowrap;
+    max-width: 100%;
   }
 
   .lv__blank {
@@ -901,6 +924,8 @@ const expSpotList = spots
 
   .lv__exp-slider input {
     flex: 1;
+    min-width: 0;
+    min-height: 44px;
     accent-color: #1565c0;
   }
 
@@ -1029,15 +1054,17 @@ const expSpotList = spots
     font-size: 0.8rem;
   }
 
-  @media (max-width: 900px) {
+  /* 依實際內容寬度切換；左側選單會佔用桌面空間，不能只看 viewport。 */
+  @container leveling (max-width: 64rem) {
     .lv__row {
-      grid-template-columns: 5.2rem minmax(0, 1fr);
+      grid-template-columns: max-content minmax(0, 1fr) minmax(0, 1fr);
       gap: 0.5rem 0.9rem;
     }
 
-    .lv__detail,
+    .lv__name { grid-column: 2 / -1; }
+    .lv__detail { grid-column: 2; }
     .lv__extra {
-      grid-column: 2 / -1;
+      grid-column: 3;
     }
 
     .lv__crystals::before {
@@ -1051,6 +1078,32 @@ const expSpotList = spots
       border-top: 1px dashed #ececec;
     }
   }
+
+  @container leveling (max-width: 42rem) {
+    .lv__row {
+      grid-template-columns: max-content minmax(0, 1fr);
+      gap: 0.65rem;
+      padding: 0.85rem 0.65rem;
+    }
+    .lv__detail,
+    .lv__extra { grid-column: 1 / -1; }
+    .lv__zonehead span { display: block; margin-left: 0; }
+    .lv__heading { font-size: 1.25rem; }
+    .lv__exp-jump { display: block; margin: 0.4rem 0 0; }
+    .lv__exp-slider {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 0.3rem 0.75rem;
+      padding: 0.65rem;
+    }
+    .lv__exp-slider input { grid-column: 1 / -1; grid-row: 2; width: 100%; margin: 0; }
+    .lv__exp-slider b { grid-column: 2; grid-row: 1; }
+    .lv__routes,
+    .lv__zones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .lv__route,
+    .lv__zone { justify-content: center; flex-wrap: wrap; align-items: center; padding: 0.45rem; }
+    .lv__changelog-place { flex-shrink: 1; min-width: 0; }
+  }
 </style>
 
 <style is:global>
@@ -1062,13 +1115,14 @@ const expSpotList = spots
   .lv__exp-tier {
     position: relative;
     display: grid;
-    grid-template-columns: minmax(120px, 150px) minmax(80px, 100px) 1fr;
+    grid-template-columns: minmax(120px, 150px) minmax(80px, 100px) minmax(0, 1fr);
     gap: 0.4rem 1rem;
     align-items: center;
     padding: 0.8rem 1.1rem;
     border: 1px solid;
     border-radius: 8px;
   }
+  .lv__exp-tier > * { min-width: 0; }
   
   .lv__exp-tier .t-range b {
     display: block;
@@ -1229,13 +1283,21 @@ const expSpotList = spots
     font-size: 0.85rem;
   }
   
-  @media (max-width: 700px) {
+  @container leveling (max-width: 42rem) {
     .lv__exp-tier {
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      padding: 0.75rem;
     }
   
     .lv__exp-tier .t-body {
       grid-column: 1 / -1;
+    }
+    .lv__exp-tier .t-you {
+      position: static;
+      grid-column: 1 / -1;
+      order: -1;
+      justify-self: start;
+      border-radius: 4px;
     }
   }
 </style>
