@@ -6,6 +6,23 @@ import { parse } from 'csv-parse/sync';
 const data = JSON.parse(fs.readFileSync('content/data/表格已驗證數值.json', 'utf8'));
 const rows = parse(fs.readFileSync('content/data/醫師裝備上限.csv', 'utf8'), { bom: true, columns: true });
 
+test('正職鍛刀工太刀、長袍為 6，其餘十四類為 2，正式欄附圖佐證', () => {
+  const smith = parse(fs.readFileSync('content/data/鍛刀工裝備上限.csv', 'utf8'), { bom: true, columns: true });
+  const entries = data.鍛刀工裝備上限;
+  assert.equal(entries.length, 16);
+  assert.deepEqual(entries.map(entry => entry.rowValue).sort(), smith.map(row => row.裝備).sort());
+  for (const entry of entries) {
+    const expected = ['太刀', '長袍'].includes(entry.rowValue) ? '6' : '2';
+    assert.deepEqual(entry.values, { 正式: expected });
+    assert.equal(smith.find(row => row.裝備 === entry.rowValue).正式, expected);
+  }
+  const evidence = JSON.parse(fs.readFileSync('content/data/表格欄位佐證.json', 'utf8')).鍛刀工裝備上限;
+  assert.deepEqual(Object.keys(evidence), ['正式']);
+  assert(evidence.正式.description.includes('正職'));
+  const image = fs.readFileSync('public' + evidence.正式.image);
+  assert.equal(image.subarray(1, 4).toString(), 'PNG');
+});
+
 test('資深帽子師傅職業上限帽子為 8，不誤採角色限制 3；其餘十五類為 3', () => {
   const hatmaker = parse(fs.readFileSync('content/data/帽子師傅裝備上限.csv', 'utf8'), { bom: true, columns: true });
   const entries = data.帽子師傅裝備上限;
