@@ -139,11 +139,31 @@ test('醫生長袍五階 3、4、5、6、7 與已驗證標記一致', () => {
   assert.equal(entry.date, '2026-12-19');
 });
 
+test('資深（王宮）醫師十六類裝備依截圖驗證，階級連結提供原圖', () => {
+  const expected = {
+    長劍: '3', 手斧: '3', 槍矛: '3', 法杖: '3', 弓箭: '3', 太刀: '3',
+    小刀: '8', 投具: '5', 盾牌: '2', 頭盔: '-', 帽子: '8', 鎧甲: '-',
+    衣服: '8', 長袍: '5', 長靴: '-', 鞋子: '8',
+  };
+  const entries = data.醫師裝備上限.filter(entry => entry.date === '2026-12-26');
+  assert.equal(entries.length, 16);
+  assert.equal(new Set(entries.map(entry => entry.rowValue)).size, 16);
+  for (const [name, value] of Object.entries(expected)) {
+    assert.equal(rows.find(row => row.裝備 === name).王宮, value);
+    assert.deepEqual(entries.find(entry => entry.rowValue === name).values, { 王宮: value });
+  }
+  const evidence = JSON.parse(fs.readFileSync('content/data/表格欄位佐證.json', 'utf8')).醫師裝備上限;
+  assert.deepEqual(Object.keys(evidence), ['王宮']);
+  assert(evidence.王宮.description.includes('資深（王宮）'));
+  const image = fs.readFileSync('public' + evidence.王宮.image);
+  assert.equal(image.subarray(1, 4).toString(), 'PNG');
+});
+
 test('醫生驗證標示不套用到護士', () => {
   assert.equal(data.護士裝備上限, undefined);
 });
 
-test('醫生見習、師範、大師與三張截圖一致，其他兩階只驗證長袍', () => {
+test('保留醫生見習、師範、大師的截圖驗證紀錄', () => {
   const expected = {
     長劍: ['2','3','5'], 手斧: ['2','3','5'], 槍矛: ['2','3','5'],
     弓箭: ['2','3','5'], 法杖: ['2','3','5'], 太刀: ['2','3','5'],
@@ -151,7 +171,7 @@ test('醫生見習、師範、大師與三張截圖一致，其他兩階只驗�
     投具: ['3','6','7'], 鎧甲: ['-','-','-'], 頭盔: ['-','-','-'], 長靴: ['-','-','-'],
     盾牌: ['-','3','5'], 長袍: ['3','6','7'],
   };
-  const entries = data.醫師裝備上限;
+  const entries = data.醫師裝備上限.filter(entry => entry.date === '2026-12-19');
   assert.equal(entries.length, 16);
   assert.equal(new Set(entries.map(entry => entry.rowValue)).size, 16);
   for (const [name, values] of Object.entries(expected)) {
