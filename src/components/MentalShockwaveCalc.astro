@@ -10,8 +10,7 @@ const levels = parseShockwaveLevels(ds?.rows ?? []);
 ---
 
 <section class="sw" data-sw data-levels={JSON.stringify(levels)}>
-  <h2>自己填數字試試看</h2>
-  <p class="sw__lead">用上面的算法，代入你的精神、技能等級和對方防禦。精神偏低時，實際常常比這裡低。</p>
+  <h2>傷害試算</h2>
   <div class="sw__pick">
     <label>技能等級
       <select data-lv>
@@ -29,11 +28,12 @@ const levels = parseShockwaveLevels(ds?.rows ?? []);
   </div>
   <table class="sw__out">
     <tbody>
-      <tr><th>這級精神倍率</th><td data-coef>—</td></tr>
-      <tr><th>基礎 G</th><td data-g>—</td></tr>
-      <tr><th>有效攻擊</th><td data-a>—</td></tr>
-      <tr><th>傷害中心（還沒隨機）</th><td data-mid>—</td></tr>
-      <tr><th>畫面大概會跳</th><td data-rng>—</td></tr>
+      <tr><th>精神門檻</th><td data-threshold>—</td></tr>
+      <tr><th>精神倍率</th><td data-coef>—</td></tr>
+      <tr><th>基礎攻擊</th><td data-base>—</td></tr>
+      <tr><th>等效攻擊</th><td data-a>—</td></tr>
+      <tr><th>基準傷（100%）</th><td data-mid>—</td></tr>
+      <tr><th>傷害範圍（90%～110%）</th><td data-rng>—</td></tr>
     </tbody>
   </table>
   <p class="sw__note" data-note hidden></p>
@@ -42,8 +42,7 @@ const levels = parseShockwaveLevels(ds?.rows ?? []);
 <script>
   import {
     shockwaveAttack,
-    shockwaveDisplay,
-    shockwaveRaw,
+    shockwaveDamage,
     type ShockwaveLevel,
   } from '../lib/mentalShockwave';
 
@@ -55,13 +54,25 @@ const levels = parseShockwaveLevels(ds?.rows ?? []);
     const lvEl = root.querySelector<HTMLSelectElement>('[data-lv]');
     const mindEl = root.querySelector<HTMLInputElement>('[data-mind]');
     const defEl = root.querySelector<HTMLInputElement>('[data-def]');
+    const thresholdEl = root.querySelector('[data-threshold]');
     const coefEl = root.querySelector('[data-coef]');
-    const gEl = root.querySelector('[data-g]');
+    const baseEl = root.querySelector('[data-base]');
     const aEl = root.querySelector('[data-a]');
     const midEl = root.querySelector('[data-mid]');
     const rngEl = root.querySelector('[data-rng]');
     const noteEl = root.querySelector<HTMLElement>('[data-note]');
-    if (!lvEl || !mindEl || !defEl || !coefEl || !gEl || !aEl || !midEl || !rngEl || !noteEl) {
+    if (
+      !lvEl ||
+      !mindEl ||
+      !defEl ||
+      !thresholdEl ||
+      !coefEl ||
+      !baseEl ||
+      !aEl ||
+      !midEl ||
+      !rngEl ||
+      !noteEl
+    ) {
       return;
     }
 
@@ -70,20 +81,28 @@ const levels = parseShockwaveLevels(ds?.rows ?? []);
       const mind = Number(mindEl.value);
       const def = Number(defEl.value);
       if (!row || !Number.isFinite(mind) || !Number.isFinite(def)) return;
-      const A = shockwaveAttack(mind, row.等級, row.基礎G);
-      const X = shockwaveRaw(A, def);
+      const A = shockwaveAttack(mind, row.等級, row.基礎攻擊);
+      const canCalc = A > 0;
+
+      thresholdEl.textContent = String(row.精神門檻);
       coefEl.textContent = `${row.精神倍率}%`;
-      gEl.textContent = String(row.基礎G);
+      baseEl.textContent = String(row.基礎攻擊);
       aEl.textContent = String(A);
-      midEl.textContent = Number.isFinite(X) ? String(shockwaveDisplay(X, 1)) : '—';
-      rngEl.textContent = Number.isFinite(X)
-        ? `${shockwaveDisplay(X, 0.9)} ～ ${shockwaveDisplay(X, 1.1)}（約九折到十一折）`
+      midEl.textContent = canCalc ? String(shockwaveDamage(A, def, 100)) : '—';
+      rngEl.textContent = canCalc
+        ? `${shockwaveDamage(A, def, 90)} ～ ${shockwaveDamage(A, def, 110)}`
         : '—';
-      const low = mind < 348;
-      noteEl.hidden = !low;
-      noteEl.textContent = low
-        ? '你的精神可能還沒到這級發揮得最好的程度，實際傷害常常比這裡算的低。'
-        : '';
+
+      if (!canCalc) {
+        noteEl.hidden = false;
+        noteEl.textContent = '精神太低，算不出有效傷害。';
+      } else if (mind < row.精神門檻) {
+        noteEl.hidden = false;
+        noteEl.textContent = `精神未達 ${row.精神門檻}，差額 ×2。`;
+      } else {
+        noteEl.hidden = true;
+        noteEl.textContent = '';
+      }
     };
 
     lvEl.addEventListener('change', paint);
@@ -107,15 +126,10 @@ const levels = parseShockwaveLevels(ds?.rows ?? []);
     margin: 0 0 0.4rem;
     font-size: 1.15rem;
   }
-  .sw__lead,
   .sw__note {
-    margin: 0 0 0.8rem;
-    font-size: 0.9rem;
-    color: #5f6368;
-  }
-  .sw__note {
-    color: #e65100;
     margin: 0.7rem 0 0;
+    font-size: 0.9rem;
+    color: #e65100;
   }
   .sw__pick {
     display: flex;
@@ -151,6 +165,6 @@ const levels = parseShockwaveLevels(ds?.rows ?? []);
   .sw__out th {
     background: #f1f3f4;
     font-weight: 600;
-    width: 12em;
+    white-space: nowrap;
   }
 </style>
