@@ -1,4 +1,8 @@
 ﻿名稱,種族,體力,力量,防禦,速度,魔法,技格,總檔,屬性,技能,公告日,公告連結,image,任務用途,入手方法,入手類型
+改造麋鹿,野獸系,41,37,22,15,10,8,125,地5水5,諸刃LV11、氣功彈LV2,2026-12-29,[公告](https://cg.originmood.com/NewsContent/zh_TW/mlbb_news_18224.html),/img/專屬寵物/改造麋鹿.gif,,裘瑟貝（法蘭城195，67）：任意等級聖誕麋鹿＋聖誕麋鹿設計圖A、B、C,活動
+初茵,人形系,40,8,8,19,50,8,125,水10,補血魔法LV8、超強昏睡魔法LV10、昏睡攻擊LV13,2026-12-29,[公告](https://cg.originmood.com/NewsContent/zh_TW/mlbb_news_18224.html),/img/專屬寵物/初茵.gif,[付10000金幣直達白銀聖誕迷宮入口](/任務攻略/限時活動/白銀的聖誕迷宮),聖誕迷宮勇者秘寶,活動
+白銀螳螂,昆蟲系,41,45,12,21,6,8,125,水10,連擊LV11、裂空斬LV10,2026-12-29,[公告](https://cg.originmood.com/NewsContent/zh_TW/mlbb_news_18224.html),/img/專屬寵物/白銀螳螂.gif,,聖誕迷宮勇者秘寶,活動
+水藍魔蝠,飛行系,21,13,14,35,40,8,123,水10,混亂衝擊波LV6,2026-12-29,[公告](https://cg.originmood.com/NewsContent/zh_TW/mlbb_news_18224.html),/img/專屬寵物/水藍魔蝠.gif,,聖誕迷宮勇者秘寶；聖誕驚喜盒：水藍魔蝠召喚書（2%）,活動
 歡樂的聖誕熊,特殊系,26,14,22,32,31,8,125,風10,混亂衝擊波LV5、強力混亂魔法LV5,2026-12-16,[公告](https://cg.originmood.com/NewsContent/zh_TW/mlbb_news_18164.html),/img/專屬寵物/歡樂的聖誕熊.png,,消失的聖誕樹之謎（下）：集齊5件被祝福的聖誕物件，向亞諾曼城冒險者旅館北國聖者兌換,活動
 喜悅的聖誕熊,特殊系,26,7,23,34,35,8,125,水10,混亂衝擊波LV5、強力昏睡魔法LV5,2026-12-16,[公告](https://cg.originmood.com/NewsContent/zh_TW/mlbb_news_18164.html),/img/專屬寵物/喜悅的聖誕熊.png,,消失的聖誕樹之謎（下）：集齊5件被祝福的聖誕物件，向亞諾曼城冒險者旅館北國聖者兌換,活動
 平安的聖誕熊,特殊系,21,9,24,35,36,8,125,火10,混亂衝擊波LV5、強力酒醉魔法LV5,2026-12-16,[公告](https://cg.originmood.com/NewsContent/zh_TW/mlbb_news_18164.html),/img/專屬寵物/平安的聖誕熊.png,,消失的聖誕樹之謎（下）：集齊5件被祝福的聖誕物件，向亞諾曼城冒險者旅館北國聖者兌換,活動
@@ -844,8 +848,8 @@
 魚人守衛,金屬系,35,45,19,16,10,9,125,風8地2,潛龍殺Lv3,2024-04-18,[公告](https://cg.originmood.com/NewsContent/zh_TW/mlbb_news_12564.html),/img/專屬寵物/魚人守衛.gif,,,
 金鱗龍魚,金屬系,41,40,17,21,6,9,125,火1風9,潛龍殺Lv10、乾坤一擲Lv11,2024-01-18,[公告](https://cg.originmood.com/NewsContent/zh_TW/mlbb_news_11534.html),/img/專屬寵物/金鱗龍魚.gif,,,
 多足怪魚,金屬系,40,35,22,18,8,8,123,火1風9,潛龍殺Lv3,2024-01-18,[公告](https://cg.originmood.com/NewsContent/zh_TW/mlbb_news_11534.html),/img/專屬寵物/多足怪魚.png,,[天蛇勇者秘寶](https://cg.originmood.com/NewsContent/zh_TW/mlbb_news_17844.html)（2026/10/8～10/22）,活動
-赤焰獅王,金屬系,18,40,12,49,6,9,125,火5風5,氣功彈I、攻擊無效Lv5,2024-01-04,[公告](https://cg.originmood.com/NewsContent/zh_TW/mlbb_news_11014.html),/img/專屬寵物/赤焰獅王.gif,,,
-黃金帝獅,金屬系,40,6,14,19,46,9,125,地10,混亂衝擊波Lv10、魔法無效Lv5,2024-01-04,[公告](https://cg.originmood.com/NewsContent/zh_TW/mlbb_news_11014.html),/img/專屬寵物/黃金帝獅.gif,,,
+赤焰獅王,金屬系,18,40,12,49,6,9,125,火5風5,氣功彈I、攻擊無效Lv5,2024-01-04,[公告](https://cg.originmood.com/NewsContent/zh_TW/mlbb_news_11014.html),/img/專屬寵物/赤焰獅王.gif,,2026聖誕迷宮勇者秘寶（[公告18224](https://cg.originmood.com/NewsContent/zh_TW/mlbb_news_18224.html)）,活動
+黃金帝獅,金屬系,40,6,14,19,46,9,125,地10,混亂衝擊波Lv10、魔法無效Lv5,2024-01-04,[公告](https://cg.originmood.com/NewsContent/zh_TW/mlbb_news_11014.html),/img/專屬寵物/黃金帝獅.gif,,2026聖誕迷宮勇者秘寶（[公告18224](https://cg.originmood.com/NewsContent/zh_TW/mlbb_news_18224.html)）,活動
 合金戰獅,金屬系,40,6,17,15,47,9,125,風6地4,強力石化魔法Lv5、超強石化魔法Lv5,2023-11-23,[公告](https://cg.originmood.com/NewsContent/zh_TW/mlbb_news_10704.html),/img/專屬寵物/合金戰獅.gif,,,
 魔術地雷,金屬系,34,10,12,24,45,8,125,風1地9,強力混亂魔法Lv3,2023-11-23,[公告](https://cg.originmood.com/NewsContent/zh_TW/mlbb_news_10704.html),/img/專屬寵物/魔術地雷.gif,,[天蛇勇者秘寶](https://cg.originmood.com/NewsContent/zh_TW/mlbb_news_17844.html)（2026/10/8～10/22）,活動
 闇影地雷,金屬系,45,34,12,24,10,8,125,水1火9,突襲之舞Lv3,2023-11-23,[公告](https://cg.originmood.com/NewsContent/zh_TW/mlbb_news_10704.html),/img/專屬寵物/闇影地雷.gif,,[天蛇勇者秘寶](https://cg.originmood.com/NewsContent/zh_TW/mlbb_news_17844.html)（2026/10/8～10/22）,活動
@@ -895,8 +899,8 @@
 萬兩招財貓,金屬系,23,12,20,24,46,8,125,火5風5,,2023-01-18,[公告](https://cg.originmood.com/NewsContent/zh_TW/mlbb_news_8984.html),/img/專屬寵物/萬兩招財貓.gif,,,
 十萬兩招財貓,金屬系,32,36,25,24,8,8,125,火5風5,潛龍殺Lv3,2023-01-18,[公告](https://cg.originmood.com/NewsContent/zh_TW/mlbb_news_8984.html),/img/專屬寵物/十萬兩招財貓.gif,,,
 億萬兩招財貓,金屬系,38,6,10,21,50,9,125,火5風5,混亂衝擊波Lv5；強力混亂魔法Lv5,2023-01-18,[公告](https://cg.originmood.com/NewsContent/zh_TW/mlbb_news_8984.html),/img/專屬寵物/億萬兩招財貓.gif,,,
-蝕月炎獸,金屬系,43,6,16,18,42,8,125,風10,強力昏睡魔法Lv3,2022-12-08,[公告](https://cg.originmood.com/NewsContent/zh_TW/mlbb_news_8814.html),/img/專屬寵物/蝕月炎獸.gif,,,
-暴雪魔獸,金屬系,50,40,12,17,6,8,125,水10(水5火5),氣功彈I,2022-12-08,[公告](https://cg.originmood.com/NewsContent/zh_TW/mlbb_news_8814.html),/img/專屬寵物/暴雪魔獸.gif,,,
+蝕月炎獸,金屬系,43,6,16,18,42,8,125,風10,強力昏睡魔法Lv3,2022-12-08,[公告](https://cg.originmood.com/NewsContent/zh_TW/mlbb_news_8814.html),/img/專屬寵物/蝕月炎獸.gif,,2026聖誕迷宮勇者秘寶（[公告18224](https://cg.originmood.com/NewsContent/zh_TW/mlbb_news_18224.html)）,活動
+暴雪魔獸,金屬系,50,40,12,17,6,8,125,水10,氣功彈I,2022-12-08,[公告](https://cg.originmood.com/NewsContent/zh_TW/mlbb_news_8814.html),/img/專屬寵物/暴雪魔獸.gif,,2026聖誕迷宮勇者秘寶（[公告18224](https://cg.originmood.com/NewsContent/zh_TW/mlbb_news_18224.html)）,活動
 強盾守護,金屬系,36,33,30,13,13,8,125,水2火8,,2022-11-03,[公告](https://cg.originmood.com/NewsContent/zh_TW/mlbb_news_8684.html),/img/專屬寵物/強盾守護.gif,,,
 鑽石蟲,金屬系,11,21,38,17,33,8,120,地5風5,萊比聖洞窟第5層（23.23）,2022-10-13,[公告](https://cg.originmood.com/NewsContent/zh_TW/mlbb_news_8484.html),/img/專屬寵物/鑽石蟲.gif,,萊比聖洞窟第5層（23.23）,捕捉
 黑曜蟲,金屬系,17,21,40,9,33,8,120,地7風3,,2022-10-13,[公告](https://cg.originmood.com/NewsContent/zh_TW/mlbb_news_8484.html),/img/專屬寵物/黑曜蟲.gif,,,
