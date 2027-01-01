@@ -29,23 +29,14 @@ export function parseShockwaveLevels(
     .sort((a, b) => a.等級 - b.等級);
 }
 
-export function shockwaveThreshold(level: number): number {
-  return 100 + 20 * level;
-}
-
-export function shockwavePercent(level: number): number {
-  return 60 + 2 * level;
-}
-
-export function shockwaveDelta(mind: number, level: number): number {
-  const threshold = shockwaveThreshold(level);
+export function shockwaveDelta(mind: number, threshold: number): number {
   const diff = mind - threshold;
   return mind >= threshold ? diff : 2 * diff;
 }
 
-export function shockwaveAttack(mind: number, level: number, baseAttack: number): number {
-  const delta = shockwaveDelta(mind, level);
-  return baseAttack + Math.trunc((shockwavePercent(level) * delta) / 100);
+export function shockwaveAttack(mind: number, row: ShockwaveLevel): number {
+  const delta = shockwaveDelta(mind, row.精神門檻);
+  return row.基礎攻擊 + Math.trunc((row.精神倍率 * delta) / 100);
 }
 
 export function shockwaveDen(attack: number, defense: number): number {

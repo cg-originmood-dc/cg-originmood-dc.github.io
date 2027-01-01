@@ -8,8 +8,6 @@ import {
   shockwaveDamage,
   shockwaveDelta,
   shockwaveDen,
-  shockwavePercent,
-  shockwaveThreshold,
 } from '../src/lib/mentalShockwave.ts';
 
 const csvText = fs.readFileSync('content/data/精神衝擊波等級常數.csv', 'utf8');
@@ -24,36 +22,44 @@ test('等級常數 CSV 符合驗證後的門檻、係數與基礎攻擊整數表
     const lv = i + 1;
     const row = byLv.get(lv);
     assert.ok(row);
-    assert.equal(row.精神門檻, shockwaveThreshold(lv));
-    assert.equal(row.精神倍率, shockwavePercent(lv));
+    assert.equal(row.精神門檻, 100 + 20 * lv);
+    assert.equal(row.精神倍率, 60 + 2 * lv);
     assert.equal(row.基礎攻擊, expectedBase[i]);
   }
 });
 
 test('分段寫法與合併單式 δ 完全等價', () => {
   for (let lv = 1; lv <= 12; lv += 1) {
-    const T = shockwaveThreshold(lv);
+    const T = byLv.get(lv).精神門檻;
     for (let mind = 100; mind <= 450; mind += 1) {
       const merged = mind + Math.min(mind, T) - 2 * T;
-      assert.equal(shockwaveDelta(mind, lv), merged);
+      assert.equal(shockwaveDelta(mind, T), merged);
     }
   }
 });
 
+test('計算直接採用傳入的列常數，不依等級重新推導', () => {
+  const custom = { 等級: 12, 精神門檻: 300, 精神倍率: 50, 基礎攻擊: 400 };
+  // 未達門檻：(290 - 300) * 2 = -20 -> trunc(50 * -20 / 100) = -10 -> 390
+  assert.equal(shockwaveAttack(290, custom), 390);
+  // 達門檻：(310 - 300) = 10 -> trunc(50 * 10 / 100) = 5 -> 405
+  assert.equal(shockwaveAttack(310, custom), 405);
+});
+
 test('取整規則與報告中的所有關鍵反例完全吻合', () => {
   // 330 精神 Lv12, 0 防：負數項必須先 TRUNC 向零截斷 (-16.8 -> -16)，再加 Base (439)
-  const a330 = shockwaveAttack(330, 12, byLv.get(12).基礎攻擊);
+  const a330 = shockwaveAttack(330, byLv.get(12));
   assert.equal(a330, 423);
   assert.equal(shockwaveDen(a330, 0), 142);
   assert.equal(shockwaveDamage(a330, 0, 100), 1260);
 
   // 未達標 ×2 必須在 TRUNC 內先乘完：156 精神 Lv3 / Lv12
-  assert.equal(shockwaveAttack(156, 3, byLv.get(3).基礎攻擊), 115);
-  assert.equal(shockwaveAttack(156, 12, byLv.get(12).基礎攻擊), 130);
+  assert.equal(shockwaveAttack(156, byLv.get(3)), 115);
+  assert.equal(shockwaveAttack(156, byLv.get(12)), 130);
 
   // 跨 3 倍數掉傷：349 精神 (A=446, den=149) 高於 350 精神 (A=447, den=150)
-  const a349 = shockwaveAttack(349, 12, byLv.get(12).基礎攻擊);
-  const a350 = shockwaveAttack(350, 12, byLv.get(12).基礎攻擊);
+  const a349 = shockwaveAttack(349, byLv.get(12));
+  const a350 = shockwaveAttack(350, byLv.get(12));
   assert.equal(a349, 446);
   assert.equal(shockwaveDen(a349, 0), 149);
   assert.equal(shockwaveDamage(a349, 0, 100), 1335);
@@ -62,7 +68,7 @@ test('取整規則與報告中的所有關鍵反例完全吻合', () => {
   assert.equal(shockwaveDamage(a350, 0, 100), 1332);
 
   // 預設試算範例：348 精神 Lv12, 0 防
-  const a348 = shockwaveAttack(348, 12, byLv.get(12).基礎攻擊);
+  const a348 = shockwaveAttack(348, byLv.get(12));
   assert.equal(a348, 445);
   assert.equal(shockwaveDen(a348, 0), 149);
   assert.equal(shockwaveDamage(a348, 0, 90), 1196);

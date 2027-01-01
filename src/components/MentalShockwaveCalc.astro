@@ -81,7 +81,7 @@ const levels = parseShockwaveLevels(ds?.rows ?? []);
       const mind = Number(mindEl.value);
       const def = Number(defEl.value);
       if (!row || !Number.isFinite(mind) || !Number.isFinite(def)) return;
-      const A = shockwaveAttack(mind, row.等級, row.基礎攻擊);
+      const A = shockwaveAttack(mind, row);
       const canCalc = A > 0;
 
       thresholdEl.textContent = String(row.精神門檻);
