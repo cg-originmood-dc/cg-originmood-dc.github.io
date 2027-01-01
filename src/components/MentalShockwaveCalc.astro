@@ -82,20 +82,21 @@ const levels = parseShockwaveLevels(ds?.rows ?? []);
       const def = Number(defEl.value);
       if (!row || !Number.isFinite(mind) || !Number.isFinite(def)) return;
       const A = shockwaveAttack(mind, row);
-      const canCalc = A > 0;
+      const mid = shockwaveDamage(A, def, 100);
+      const canCalc = Number.isFinite(mid);
 
       thresholdEl.textContent = String(row.精神門檻);
       coefEl.textContent = `${row.精神倍率}%`;
       baseEl.textContent = String(row.基礎攻擊);
       aEl.textContent = String(A);
-      midEl.textContent = canCalc ? String(shockwaveDamage(A, def, 100)) : '—';
+      midEl.textContent = canCalc ? String(mid) : '—';
       rngEl.textContent = canCalc
         ? `${shockwaveDamage(A, def, 90)} ～ ${shockwaveDamage(A, def, 110)}`
         : '—';
 
       if (!canCalc) {
         noteEl.hidden = false;
-        noteEl.textContent = '精神太低，算不出有效傷害。';
+        noteEl.textContent = '低於公式有效範圍（等效攻擊 ≤ 0）。';
       } else if (mind < row.精神門檻) {
         noteEl.hidden = false;
         noteEl.textContent = `精神未達 ${row.精神門檻}，差額 ×2。`;

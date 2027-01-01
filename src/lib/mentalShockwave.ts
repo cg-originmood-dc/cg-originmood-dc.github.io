@@ -44,6 +44,7 @@ export function shockwaveDen(attack: number, defense: number): number {
 }
 
 export function shockwaveDamage(attack: number, defense: number, roll = 100): number {
+  if (!(attack > 0)) return NaN;
   const den = shockwaveDen(attack, defense);
   if (den <= 0) return NaN;
   return Math.trunc((attack * attack * roll) / (100 * den));

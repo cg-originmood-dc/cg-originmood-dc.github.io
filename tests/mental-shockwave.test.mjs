@@ -83,6 +83,30 @@ test('取整規則與報告中的所有關鍵反例完全吻合', () => {
   assert.equal(shockwaveDamage(240, 1, 99), 704);
 });
 
+test('等效攻擊 ≤ 0 時回傳 NaN 且試算表公式含相同判斷', () => {
+  const lv12 = byLv.get(12);
+  for (const [mind, expectedA] of [[76, -4], [77, -2], [78, -1]]) {
+    const a = shockwaveAttack(mind, lv12);
+    assert.equal(a, expectedA);
+    assert.ok(Number.isNaN(shockwaveDamage(a, 0, 90)));
+    assert.ok(Number.isNaN(shockwaveDamage(a, 0, 100)));
+    assert.ok(Number.isNaN(shockwaveDamage(a, 0, 110)));
+    assert.ok(Number.isNaN(shockwaveDamage(a, 50, 100)));
+  }
+  assert.ok(Number.isNaN(shockwaveDamage(0, 0, 100)));
+  assert.ok(Number.isNaN(shockwaveDamage(NaN, 0, 100)));
+
+  // 最小正有效攻擊：Lv12 精神 79 -> A = 1, den = 1, 基準傷 = 1
+  const a79 = shockwaveAttack(79, lv12);
+  assert.equal(a79, 1);
+  assert.equal(shockwaveDamage(a79, 0, 100), 1);
+
+  const page = fs.readFileSync('content/pages/魔力豆知識/精神衝擊波傷害公式.md', 'utf8');
+  assert.ok(page.includes('=IF(E2<=0,"—",TRUNC(E2*E2*90/(100*F2)))'));
+  assert.ok(page.includes('=IF(E2<=0,"—",TRUNC(E2*E2/F2))'));
+  assert.ok(page.includes('=IF(E2<=0,"—",TRUNC(E2*E2*110/(100*F2)))'));
+});
+
 test('公式頁與標題設定不再殘留舊版基礎 G', () => {
   const page = fs.readFileSync('content/pages/魔力豆知識/精神衝擊波傷害公式.md', 'utf8');
   const headings = fs.readFileSync('src/lib/dataset-headings.ts', 'utf8');
