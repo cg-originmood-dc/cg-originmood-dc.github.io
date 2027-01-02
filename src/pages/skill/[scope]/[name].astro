@@ -212,9 +212,20 @@ if (skill?.pet) sides.push({ key: 'pet', label: '寵物技能', side: skill.pet 
                   )}
                   {key === holderKey && (
                     <td class="level-pets">
-                      {(holdersByLevel.get(Number(lv)) ?? []).map((h) => (
+                      {(holdersByLevel.get(Number(lv)) ?? []).slice(0, 4).map((h) => (
                         <a href={`${base}/寵物資料/${encodeURIComponent(h.name)}`}>{h.name}</a>
                       ))}
+                      {(holdersByLevel.get(Number(lv))?.length ?? 0) > 4 && (
+                        <details class="level-pets-more">
+                          <summary>
+                            <span class="when-collapsed">還有 {(holdersByLevel.get(Number(lv))?.length ?? 0) - 4} 隻寵物</span>
+                            <span class="when-expanded">收合其餘寵物</span>
+                          </summary>
+                          {(holdersByLevel.get(Number(lv)) ?? []).slice(4).map((h) => (
+                            <a href={`${base}/寵物資料/${encodeURIComponent(h.name)}`}>{h.name}</a>
+                          ))}
+                        </details>
+                      )}
                     </td>
                   )}
                 </tr>
@@ -328,6 +339,12 @@ if (skill?.pet) sides.push({ key: 'pet', label: '寵物技能', side: skill.pet 
   .level-table .learn span { display: block; }
   .level-pets { text-align: left; max-width: 240px; }
   .level-pets a { margin-right: 8px; white-space: nowrap; }
+  .level-pets-more { margin-top: 4px; }
+  .level-pets-more summary { cursor: pointer; color: #1155cc; }
+  .level-pets-more summary:focus-visible { outline: 2px solid #1155cc; outline-offset: 2px; }
+  .level-pets-more .when-expanded { display: none; }
+  .level-pets-more[open] .when-expanded { display: inline; }
+  .level-pets-more[open] .when-collapsed { display: none; }
 
   .holder-grid {
     display: grid;
